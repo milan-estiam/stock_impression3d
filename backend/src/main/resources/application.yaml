@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/db
+    username: root
+    password: root
+
+  sql:
+    init:
+      platform: init
+      mode: always
+
+  jpa:
+    hibernate:
+      # shortcut: la base est recréée à chaque démarrage (comme en cours) ; passer à "update" et sql.init.mode à "never" pour garder les données
+      ddl-auto: create
+    defer-datasource-initialization: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  error:
+    include-message: always
